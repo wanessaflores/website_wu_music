@@ -8,6 +8,7 @@
     <title>WU Music</title>
     <link rel="icon" type="image/jpeg" href="logo.jpeg" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <main class="stage" aria-label="WU Music">
@@ -26,5 +27,45 @@
         <div class="logo-shadow" aria-hidden="true"></div>
       </div>
     </main>
+
+    <audio id="soundtrack" src="soundtrack.mp3" autoplay loop preload="auto"></audio>
+
+    <button
+      id="audio-toggle"
+      class="audio-toggle"
+      type="button"
+      aria-label="Pausar música"
+      aria-pressed="true"
+      title="Pausar ou tocar música"
+    >
+      <svg
+        class="audio-icon audio-icon--on"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg
+        class="audio-icon audio-icon--off"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
   </body>
 </html>

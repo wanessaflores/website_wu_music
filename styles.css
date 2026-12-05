@@ -9,7 +9,7 @@
 :root {
   --bg-color: #ffffff;
   --logo-size: clamp(190px, min(72vw, 62dvh), 440px);
-  --spin-duration: 7s;
+  --spin-duration: 60s;
 }
 
 html,
@@ -86,7 +86,7 @@ body {
     transform: rotateY(0deg);
   }
   to {
-    transform: rotateY(360deg);
+    transform: rotateY(-360deg);
   }
 }
 
@@ -118,6 +118,68 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --spin-duration: 24s;
+    --spin-duration: 120s;
+  }
+}
+
+.audio-toggle {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid #d1d5db;
+  background-color: #e5e7eb;
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.audio-toggle:hover {
+  background-color: #d1d5db;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.audio-toggle:active {
+  transform: scale(0.95);
+}
+
+.audio-toggle:focus-visible {
+  outline: 2px solid #4b5563;
+  outline-offset: 2px;
+}
+
+.audio-icon {
+  width: 22px;
+  height: 22px;
+  display: none;
+}
+
+.audio-toggle.is-playing .audio-icon--on {
+  display: block;
+}
+
+.audio-toggle:not(.is-playing) .audio-icon--off {
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .audio-toggle {
+    width: 44px;
+    height: 44px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .audio-icon {
+    width: 20px;
+    height: 20px;
   }
 }

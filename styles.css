@@ -1,0 +1,123 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-color: #ffffff;
+  --logo-size: clamp(190px, min(72vw, 62dvh), 440px);
+  --spin-duration: 7s;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-right: max(24px, env(safe-area-inset-right));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  padding-left: max(24px, env(safe-area-inset-left));
+  background-color: var(--bg-color);
+}
+
+.logo-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  width: 100%;
+}
+
+.logo-spinner {
+  width: var(--logo-size);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform;
+  animation: spin-axis var(--spin-duration) linear infinite;
+}
+
+.logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.logo-shadow {
+  width: calc(var(--logo-size) * 0.58);
+  height: clamp(12px, 2.2vh, 20px);
+  margin-top: calc(var(--logo-size) * -0.15);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(28, 92, 45, 0.16) 0%,
+    rgba(28, 92, 45, 0.05) 50%,
+    rgba(28, 92, 45, 0) 76%
+  );
+  filter: blur(4px);
+  will-change: transform, opacity;
+  animation: shadow-sync var(--spin-duration) linear infinite;
+}
+
+@keyframes spin-axis {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes shadow-sync {
+  0%,
+  50%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  25%,
+  75% {
+    transform: scaleX(0.2);
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --logo-size: clamp(180px, min(78vw, 56dvh), 340px);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --logo-size: clamp(150px, min(74dvh, 48vw), 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --spin-duration: 24s;
+  }
+}
